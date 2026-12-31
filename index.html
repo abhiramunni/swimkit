@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwimKit — Learn to Swim, Length by Length</title>
+<meta name="description" content="A warm, plain-words swimming companion: log pool sessions, climb a 12-skill lesson ladder, learn the four strokes, practise bubble breathing, and pack your swim bag right. No signup, everything stays on your device.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf3e7;--paper2:#f3e7d3;--ink:#2b1a12;--muted:#7a5c48;--bronze:#b07d3c;--amber:#e8a33d;--terra:#c0562f;--deep:#1d3a38;--water:#2e6f6a;--card:#fffaf1;--line:#e3d0b4;--good:#3f7d4e;--shadow:0 18px 44px rgba(80,45,15,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* intro */
+#intro{position:fixed;inset:0;z-index:90;background:linear-gradient(180deg,#241109,#1d3a38 78%);color:#faf3e7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;transition:opacity .6s,visibility .6s}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+#intro .waves{width:150px}
+#intro .waves path{stroke:var(--amber);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:220;animation:draw 1.4s ease forwards}
+#intro .waves path:nth-child(2){stroke:var(--terra);animation-delay:.25s}
+#intro .waves path:nth-child(3){stroke:#faf3e7;animation-delay:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+#intro h1{font-size:clamp(3rem,10vw,5.2rem);font-weight:900;letter-spacing:-.02em}
+#intro h1 span{display:inline-block;opacity:0;transform:translateY(26px);animation:rise .7s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#intro p{color:#f0d9b8;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+.introbar{width:min(300px,70vw);height:5px;background:rgba(250,243,231,.22);border-radius:99px;overflow:hidden}
+.introbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));animation:fill 3.4s linear forwards}
+@keyframes fill{to{width:100%}}
+#intro small{opacity:.75}
+/* header + lane rope */
+header{position:sticky;top:0;z-index:50;background:rgba(250,243,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:900;font-size:1.45rem;color:var(--ink);text-decoration:none}
+.logo svg{width:38px;height:38px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.86rem;padding:7px 10px;border-radius:99px}
+nav a:hover{background:var(--paper2);color:var(--ink)}
+.rope{height:12px;background:repeating-linear-gradient(90deg,var(--terra) 0 26px,#faf3e7 26px 52px,var(--amber) 52px 78px,#faf3e7 78px 104px);background-size:104px 100%;animation:rope 7s linear infinite;border-bottom:2px solid rgba(43,26,18,.18)}
+@keyframes rope{to{background-position-x:104px}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:52px 0 30px}
+.kicker{color:var(--terra);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.76rem}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.02;font-weight:900;letter-spacing:-.02em;margin:12px 0 16px}
+.hero h1 em{color:var(--terra);font-style:italic}
+.lede{font-size:1.08rem;color:#5b4130;max-width:34rem}
+.herocta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:99px;padding:13px 22px;font-weight:800;background:var(--terra);color:#fff7ea;box-shadow:0 10px 24px rgba(192,86,47,.32);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--bronze);box-shadow:none}
+.btn.small{padding:9px 16px;font-size:.9rem}
+.herophoto{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3}
+.herophoto img{width:100%;height:100%;object-fit:cover;animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,1.5%)}}
+.herophoto figcaption{position:absolute;left:14px;bottom:14px;background:rgba(36,17,9,.72);color:#faf3e7;padding:8px 14px;border-radius:99px;font-size:.82rem;font-weight:700;backdrop-filter:blur(6px)}
+.statstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.stat b{font-family:Fraunces,serif;font-size:1.7rem;display:block;color:var(--deep)}
+.stat span{font-size:.8rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+/* lanes */
+.lane{padding:44px 0 10px;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.lane.in{opacity:1;transform:none}
+.lanehead{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px}
+.laneno{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--deep);color:#faf3e7;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;font-size:1.35rem;border:4px dashed var(--amber)}
+.lanehead h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:900;line-height:1.1}
+.lanehead p{color:var(--muted);max-width:42rem;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 26px rgba(80,45,15,.08)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label.fl{display:block;font-weight:800;font-size:.84rem;margin:14px 0 6px}
+label.fl:first-child{margin-top:0}
+.hint{font-size:.84rem;color:var(--muted)}
+input[type=number],select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid rgba(232,163,61,.45);border-color:var(--amber)}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:46px;height:46px;border-radius:50%;border:2px solid var(--bronze);background:var(--paper);font-size:1.3rem;font-weight:900;color:var(--terra)}
+.stepper input{text-align:center;font-weight:800;font-size:1.15rem}
+.result{background:linear-gradient(160deg,var(--deep),#28524d);color:#faf3e7;border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.result h3{font-size:1.25rem;margin-bottom:6px}
+.bigdist{font-family:Fraunces,serif;font-size:3.2rem;font-weight:900;line-height:1}
+.bigdist small{font-size:1.2rem;color:var(--amber)}
+.poolbar{height:34px;background:rgba(250,243,231,.16);border-radius:12px;margin:18px 0 8px;overflow:hidden;position:relative}
+.poolbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(115deg,#7fc4bb 0 14px,#5da8a0 14px 28px);transition:width .8s cubic-bezier(.2,.9,.3,1)}
+.poolbar span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:.82rem;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.resgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+.resgrid div{background:rgba(250,243,231,.1);border-radius:14px;padding:12px;text-align:center}
+.resgrid b{display:block;font-size:1.15rem}
+.resgrid span{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:#f0d9b8;font-weight:700}
+.msg{min-height:1.4em;font-weight:700;color:var(--terra);margin-top:10px}
+.msg.ok{color:var(--good)}
+.progress{height:14px;background:var(--paper2);border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));border-radius:99px;transition:width .7s}
+.session{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line)}
+.session:last-child{border-bottom:0}
+.session .d{font-family:Fraunces,serif;font-weight:900;font-size:1.25rem;color:var(--deep);min-width:92px}
+.session .meta{flex:1;color:var(--muted);font-size:.92rem}
+.session .meta b{color:var(--ink)}
+.iconbtn{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-weight:800;color:var(--terra)}
+.empty{color:var(--muted);padding:14px 0}
+/* ladder */
+.level{margin-bottom:18px}
+.level h3{font-size:1.15rem;color:var(--terra);margin-bottom:8px}
+.skill{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:transform .15s}
+.skill:hover{transform:translateX(4px)}
+.skill input{width:22px;height:22px;accent-color:var(--terra);margin-top:2px;flex:0 0 auto}
+.skill b{display:block}
+.skill span{color:var(--muted);font-size:.92rem}
+.skill.done{opacity:.72}
+.skill.done b{text-decoration:line-through}
+/* strokes */
+.stroke{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:12px;overflow:hidden}
+.stroke>button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:none;border:0;padding:18px 20px}
+.stroke .tag{background:var(--paper2);color:var(--terra);font-weight:800;font-size:.74rem;padding:4px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.stroke h3{font-size:1.3rem;flex:1}
+.stroke .chev{transition:transform .3s;font-weight:900;color:var(--bronze)}
+.stroke.open .chev{transform:rotate(180deg)}
+.stroke .body{display:none;padding:0 20px 20px}
+.stroke.open .body{display:block}
+.stroke .body p{margin-bottom:10px;color:#5b4130}
+.stroke .body b{color:var(--ink)}
+.drill{background:var(--paper2);border-left:5px solid var(--amber);border-radius:0 14px 14px 0;padding:12px 16px}
+/* breathing */
+.breathwrap{text-align:center}
+.bubble{width:190px;height:190px;margin:8px auto;border-radius:50%;background:radial-gradient(circle at 32% 28%,#bfe3dd,#2e6f6a 72%);display:grid;place-items:center;color:#fff;font-family:Fraunces,serif;font-weight:900;font-size:1.5rem;box-shadow:inset 0 -18px 34px rgba(0,0,0,.25),0 18px 36px rgba(46,111,106,.35);transition:transform 1s ease-in-out}
+.bubble.exhale{transform:scale(.78)}
+.bubble.inhale{transform:scale(1.08)}
+.warn{background:#fbe9dd;border:1.5px solid var(--terra);border-radius:16px;padding:14px 18px;margin-top:16px;text-align:left}
+.warn b{color:var(--terra)}
+/* gear + guides */
+.gear{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gear label{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:600}
+.gear input{width:20px;height:20px;accent-color:var(--terra)}
+.gear label.done{opacity:.65;text-decoration:line-through}
+.flatlay{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);height:100%;min-height:300px}
+.flatlay img{width:100%;height:100%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.guide{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--amber);border-radius:18px;padding:20px}
+.guide:nth-child(2n){border-top-color:var(--terra)}
+.guide h3{font-size:1.15rem;margin-bottom:8px}
+.guide p{color:#5b4130;font-size:.95rem}
+footer{margin-top:56px;background:var(--deep);color:#f0d9b8;padding:38px 0 46px}
+footer .serif{font-size:1.6rem;color:#faf3e7;margin-bottom:8px}
+.dangerrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+/* coach */
+#coach{position:fixed;inset:0;z-index:80;background:rgba(36,17,9,.62);display:none;place-items:center;padding:20px}
+#coach.show{display:grid}
+.coachcard{background:var(--paper);border-radius:26px;max-width:440px;width:100%;padding:30px;box-shadow:var(--shadow);animation:rise .45s ease}
+.coachcard .step{color:var(--terra);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem}
+.coachcard h2{font-size:1.7rem;margin:8px 0}
+.coachcard p{color:#5b4130;margin-bottom:20px}
+.dots{display:flex;gap:7px;margin-bottom:18px}
+.dots i{width:26px;height:6px;border-radius:99px;background:var(--line)}
+.dots i.on{background:var(--terra)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--ink);color:#faf3e7;padding:13px 22px;border-radius:99px;font-weight:700;z-index:85;transition:transform .4s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.guides{grid-template-columns:1fr}.statstrip{grid-template-columns:repeat(2,1fr)}nav{display:none}.resgrid{grid-template-columns:1fr 1fr 1fr}.gear{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <svg class="waves" viewBox="0 0 160 60" aria-hidden="true"><path d="M5 14 Q 25 2, 45 14 T 85 14 T 125 14 T 165 14"/><path d="M5 32 Q 25 20, 45 32 T 85 32 T 125 32 T 165 32"/><path d="M5 50 Q 25 38, 45 50 T 85 50 T 125 50 T 165 50"/></svg>
+  <h1 id="introTitle" aria-label="SwimKit"></h1>
+  <p>Length by length</p>
+  <div class="introbar"><i></i></div>
+  <small>Tap anywhere to skip</small>
+</div>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#top" aria-label="SwimKit home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1d3a38"/><path d="M8 20 Q 16 13, 24 20 T 40 20" stroke="#e8a33d" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M8 29 Q 16 22, 24 29 T 40 29" stroke="#c0562f" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+      SwimKit
+    </a>
+    <nav aria-label="Sections">
+      <a href="#lane1">Lane 1 · Log</a><a href="#lane2">Lane 2 · Ladder</a><a href="#lane3">Lane 3 · Strokes</a>
+      <a href="#lane4">Lane 4 · Breathing</a><a href="#lane5">Lane 5 · Bag</a><a href="#lane6">Lane 6 · Guides</a>
+    </nav>
+  </div>
+  <div class="rope" aria-hidden="true"></div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <p class="kicker">Learn to swim · Plain words · No signup</p>
+      <h1>The deep end is just <em>more lengths</em> of the shallow end.</h1>
+      <p class="lede">SwimKit turns “I should learn swimming” into small, tickable steps: log every pool session, climb a 12-skill lesson ladder, learn what each stroke actually asks of your body, and practise calm bubble breathing before you ever need it.</p>
+      <div class="herocta">
+        <a href="#lane1"><button class="btn" type="button">Log a swim</button></a>
+        <a href="#lane2"><button class="btn ghost" type="button">See the lesson ladder</button></a>
+      </div>
+      <p class="hint" style="margin-top:14px">Everything is saved only in this browser. Learn in a supervised pool with a qualified instructor — this page is a companion, not a lifeguard.</p>
+    </div>
+    <figure class="herophoto">
+      <img src="swimkit-hero.webp" alt="Golden-hour outdoor pool with terracotta lane ropes, goggles and a swim cap on the stone deck" onerror="this.style.display='none'">
+      <figcaption>Golden hour, lane two. Your lane.</figcaption>
+    </figure>
+  </section>
+
+  <section class="statstrip" aria-label="Your swimming at a glance">
+    <div class="stat"><b id="statDistance">0 m</b><span>Total distance</span></div>
+    <div class="stat"><b id="statSessions">0</b><span>Sessions logged</span></div>
+    <div class="stat"><b id="statSkills">0 / 12</b><span>Skills ticked</span></div>
+    <div class="stat"><b id="statWeek">0 m</b><span>Last 7 days</span></div>
+  </section>
+
+  <!-- LANE 1 -->
+  <section class="lane" id="lane1">
+    <div class="lanehead"><div class="laneno">1</div><div>
+      <h2>Log the swim, see the distance</h2>
+      <p>One length is one trip from one end of the pool to the other. Tell SwimKit your pool size and how many lengths you did — it works out distance, pace and a rough calorie estimate.</p>
+    </div></div>
+    <div class="grid2">
+      <div class="card">
+        <label class="fl" for="poolLen">Pool length (metres)</label>
+        <select id="poolLen">
+          <option value="25" selected>25 m — most apartment &amp; club pools</option>
+          <option value="50">50 m — Olympic-size pool</option>
+          <option value="15">15 m — small hotel pool</option>
+          <option value="20">20 m — school pool</option>
+        </select>
+        <label class="fl" for="lengths">Lengths you swam</label>
+        <div class="stepper">
+          <button type="button" id="lenMinus" aria-label="One length less">−</button>
+          <input type="number" id="lengths" value="20" min="1" max="400">
+          <button type="button" id="lenPlus" aria-label="One length more">+</button>
+        </div>
+        <p class="hint">Not sure? Count wall touches. Every touch is one length done.</p>
+        <label class="fl" for="minutes">Time in the water (minutes)</label>
+        <input type="number" id="minutes" value="30" min="1" max="600">
+        <label class="fl" for="strokeSel">Main stroke</label>
+        <select id="strokeSel">
+          <option value="freestyle" selected>Freestyle (front crawl)</option>
+          <option value="backstroke">Backstroke</option>
+          <option value="breaststroke">Breaststroke</option>
+          <option value="butterfly">Butterfly</option>
+          <option value="drills">Easy swimming / drills</option>
+        </select>
+        <label class="fl" for="weight">Your weight (kg) — only for the calorie estimate</label>
+        <input type="number" id="weight" value="70" min="30" max="200">
+        <div style="margin-top:20px"><button class="btn" id="saveSession" type="button">Save this swim</button></div>
+        <p class="msg" id="saveMsg" aria-live="polite"></p>
+      </div>
+      <div class="result" aria-live="polite">
+        <h3>That swim adds up to</h3>
+        <div class="bigdist"><span id="resDistance">500</span> <small>metres</small></div>
+        <div class="poolbar"><i id="poolFill"></i><span id="poolLabel">Half of a 1 km swim</span></div>
+        <div class="resgrid">
+          <div><b id="resPace">6:00</b><span>per 100 m</span></div>
+          <div><b id="resSpeed">1.0</b><span>km per hour</span></div>
+          <div><b id="resKcal">280</b><span>kcal, roughly</span></div>
+        </div>
+        <p style="margin-top:16px;color:#f0d9b8" id="resWords">Twenty lengths of a 25 m pool. That is a real swim — most beginners start under 200 m.</p>
+        <p class="hint" style="color:#d9c3a5;margin-top:8px">Calories use standard MET values for each stroke. Treat the number as a friendly estimate, not a measurement.</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <h3 class="serif" style="font-size:1.35rem">Your swim log</h3>
+        <div id="sessionList"></div>
+      </div>
+      <div class="card">
+        <h3 class="serif" style="font-size:1.35rem">A gentle weekly goal</h3>
+        <p class="hint">Pick a distance for every rolling 7 days. Beginners: 1,000 m is plenty. Regulars: try 3,000 m.</p>
+        <label class="fl" for="goalInput">Goal (metres per 7 days)</label>
+        <input type="number" id="goalInput" value="2000" min="100" max="50000" step="100">
+        <div class="progress"><i id="goalBar"></i></div>
+        <p id="goalWords" style="font-weight:700"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANE 2 -->
+  <section class="lane" id="lane2">
+    <div class="lanehead"><div class="laneno">2</div><div>
+      <h2>The lesson ladder</h2>
+      <p>Twelve skills, in the order good instructors teach them. Tick one only when you can do it calmly twice in a row — that is the honest test.</p>
+    </div></div>
+    <div class="card" style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b id="ladderWords">Getting started</b><span class="hint" id="ladderPct">0% of the ladder</span></div>
+      <div class="progress"><i id="ladderBar"></i></div>
+      <p class="hint">The first three are ticked in the sample so you can see how it feels. Remove samples in Lane 6 to start from zero.</p>
+    </div>
+    <div id="ladder"></div>
+  </section>
+
+  <!-- LANE 3 -->
+  <section class="lane" id="lane3">
+    <div class="lanehead"><div class="laneno">3</div><div>
+      <h2>The four strokes, in plain words</h2>
+      <p>Tap a stroke to open it. Each one says what your arms, legs and breathing do — plus one drill that fixes the most common beginner mistake.</p>
+    </div></div>
+    <div id="strokes"></div>
+  </section>
+
+  <!-- LANE 4 -->
+  <section class="lane" id="lane4">
+    <div class="lanehead"><div class="laneno">4</div><div>
+      <h2>Bubble breathing practice</h2>
+      <p>The secret of calm swimming: breathe <b>out</b> slowly underwater, breathe <b>in</b> quickly above it. Practise the rhythm here, then at the pool wall holding the edge.</p>
+    </div></div>
+    <div class="card breathwrap">
+      <div class="bubble" id="bubble">Ready?</div>
+      <p id="breathPhase" style="font-weight:800;font-size:1.1rem">10 slow cycles: breathe in for 2 counts, bubble out for 4.</p>
+      <p class="hint" id="breathCount">Cycles done: 0 of 10</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" id="breathStart" type="button">Start breathing</button>
+        <button class="btn ghost" id="breathReset" type="button">Reset</button>
+      </div>
+      <div class="warn"><b>Safety first:</b> never practise breath-holding alone, never hyperventilate (fast deep breaths) before going underwater, and always swim where a lifeguard or a buddy can see you. This drill is about slow exhaling, not holding your breath.</div>
+    </div>
+  </section>
+
+  <!-- LANE 5 -->
+  <section class="lane" id="lane5">
+    <div class="lanehead"><div class="laneno">5</div><div>
+      <h2>Pack the swim bag</h2>
+      <p>Tick things off as they go in the bag. The list resets only when you untick — so a fully ticked list at the pool means you forgot nothing.</p>
+    </div></div>
+    <div class="grid2">
+      <div>
+        <div class="gear" id="gear"></div>
+        <p class="msg ok" id="gearWords" aria-live="polite"></p>
+      </div>
+      <figure class="flatlay"><img src="swimkit-flatlay.webp" alt="Swim goggles, terracotta cap, towel, whistle and notebook laid out on ivory linen" onerror="this.style.display='none'"></figure>
+    </div>
+  </section>
+
+  <!-- LANE 6 -->
+  <section class="lane" id="lane6">
+    <div class="lanehead"><div class="laneno">6</div><div>
+      <h2>Good to know before you dive in</h2>
+      <p>Six short guides — pool manners, goggles that do not leak, and how often to actually go.</p>
+    </div></div>
+    <div class="guides" id="guides"></div>
+    <div class="card" style="margin-top:18px">
+      <h3 class="serif" style="font-size:1.35rem">Your data, your call</h3>
+      <p class="hint">Copy a summary for your notes, remove the sample swim, or erase everything SwimKit saved in this browser.</p>
+      <div class="dangerrow">
+        <button class="btn small" id="copyBtn" type="button">Copy my summary</button>
+        <button class="btn ghost small" id="removeSamples" type="button">Remove samples</button>
+        <button class="btn ghost small" id="eraseBtn" type="button">Erase everything</button>
+      </div>
+      <p class="msg" id="dataMsg" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="serif">SwimKit — length by length.</p>
+    <p>Built as one self-contained page. No account, no tracking, no server: your log lives in your browser's local storage (<code>swimkit_v1</code>). Swimming guidance here is general information for supervised pools — for lessons, first aid, or open water, learn from a qualified instructor in person.</p>
+  </div>
+</footer>
+
+<div id="coach" role="dialog" aria-modal="true" aria-labelledby="coachTitle">
+  <div class="coachcard">
+    <p class="step" id="coachStep">Step 1 of 3</p>
+    <h2 id="coachTitle">Welcome to the pool deck</h2>
+    <p id="coachText"></p>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <button class="btn" id="coachBtn" type="button">Next</button>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var KEY="swimkit_v1";
+var METS={freestyle:8,backstroke:7,breaststroke:7,butterfly:11,drills:5};
+var STROKE_NAMES={freestyle:"Freestyle",backstroke:"Backstroke",breaststroke:"Breaststroke",butterfly:"Butterfly",drills:"Drills / easy"};
+
+var LADDER=[
+ {level:"Level 1 · Water confidence",skills:[
+  ["Put your face in and blow bubbles","Five slow exhales with your face in the water, holding the wall. No nose-pinching."],
+  ["Front float for 10 seconds","Arms stretched, face down, body like a plank. Stand up calmly at the end."],
+  ["Back float for 10 seconds","Ears in the water, belly up, gentle sculling with your hands."],
+  ["Glide from the wall","Push off in a tight streamline and glide 5 metres without kicking."]]},
+ {level:"Level 2 · Moving through water",skills:[
+  ["Flutter kick with a board","Small fast kicks from the hips, toes pointed, one full length."],
+  ["Freestyle arms, breathing to the side","One arm pulls while the other stretches; turn your head, do not lift it, to breathe."],
+  ["Backstroke for one length","Steady kick, arms windmilling, eyes on the ceiling. Breathe whenever you like."],
+  ["Tread water for 60 seconds","Eggbeater or scissor kick, hands sculling, chin above water, calm face."]]},
+ {level:"Level 3 · Real swimming",skills:[
+  ["Swim 100 m without stopping","Any stroke or mix. Slow is fine — stopping is the only fail."],
+  ["Breathe every 3 strokes","Bilateral breathing keeps your stroke balanced and your neck happy."],
+  ["Open turn at the wall","Touch, tuck, push off in streamline. No more standing up at each end."],
+  ["Swim 400 m in one go","Sixteen lengths of a 25 m pool. Pace it like a walk, finish like a swimmer."]]}
+];
+
+var STROKES=[
+ ["Freestyle","Fastest · Learn first","Arms take turns reaching forward and pulling back past your hip, like climbing a ladder lying down. Legs flutter-kick small and fast from the hips.","Turn your head to the side — one goggle still in the water — and breathe in. All the breathing out happens underwater, as bubbles.","Lifting your head to breathe, which sinks your legs. Fix: keep one ear in the water and look at the pool wall, not the ceiling.","Catch-up drill: keep one hand stretched in front until the other hand touches it. Slow, but it teaches reach and balance."],
+ ["Backstroke","Easiest breathing","You float on your back, arms windmilling backwards one at a time, thumb out of the water first, little finger in first. Legs flutter-kick just under the surface.","Breathe whenever you want — your face never goes under. That is why nervous beginners often love this stroke.","Sitting up in the water with bent knees, which drags like a brake. Fix: push your hips up and look straight at the ceiling.","Kick on your back with arms by your sides, rolling gently shoulder to shoulder. If your knees break the surface, kick smaller."],
+ ["Breaststroke","Slow & steady","Arms sweep out and in like parting curtains, then shoot forward together. Legs do a frog kick: heels up, feet flexed, sweep round and squeeze together.","Breathe in as your arms sweep and your head rises; breathe out as you stretch forward and glide. The glide is where the speed is.","Kicking before your arms finish, so you fight your own drag. Fix: pull, breathe, kick, glide — say it in your head every stroke.","Two kicks, one pull: it forces a long glide and shows you how far one good kick travels."],
+ ["Butterfly","Hardest · Learn last","Both arms move together over the water while your body undulates like a dolphin. Legs do a two-beat dolphin kick — together, never alternating.","Breathe in as your arms recover over the water, chin low and forward; out as your hands enter. Timing beats strength here.","Trying to muscle it with straight, stiff arms. Fix: think chest-press rhythm first, arms second, and keep sets very short.","Dolphin kick on your side with one arm stretched: feel the wave travel from chest to toes."],
+ ["Elementary backstroke","Rest stroke","On your back, arms sweep out like making a snow angel and pull to your sides; legs do a gentle frog kick. Slow, wide, lazy.","Face stays out of the water the whole time. This is the stroke for catching your breath mid-length without stopping.","Rushing it. Fix: glide after every pull until you almost stop — that pause is the point.","Count a slow 3 during each glide. If you cannot, your pull is too weak or your kick too early."]
+];
+
+var GEAR=["Swimsuit","Cap (most pools insist)","Goggles","Towel","Water bottle","Slippers for the deck","Small lock for the locker","Dry clothes + a plastic bag for wet things"];
+var GUIDES=[
+ ["Lane manners","Swim anti-clockwise in a shared lane, rest in the corners, and let faster swimmers pass at the wall. A gentle toe-tap means “coming through”, not an insult."],
+ ["Goggles that do not leak","Press them to your eyes without the strap: if they stick for a few seconds, the seal fits your face. Strap high on the back of your head, not over your ears."],
+ ["How often should you go?","Two or three short swims a week beat one heroic Sunday session. Skill grows between sessions, when your brain replays the movements."],
+ ["Chlorine hair & skin","Wet your hair with clean water and put your cap on before entering — saturated hair absorbs far less chlorine. Rinse right after, moisturise later."],
+ ["Eating before a swim","A light snack 60–90 minutes before is fine; a full meal makes most people sluggish and crampy. Hydrate before and after — you sweat in the pool too."],
+ ["Pool vs open water","Lakes, rivers and the sea add currents, cold and no walls to grab. Master the pool first, then learn open water with an instructor and a buddy, never alone."]
+];
+
+function seed(){
+  var d=new Date(); d.setDate(d.getDate()-2);
+  return {seen:false,samples:true,goal:2000,
+    sessions:[{id:"sample1",sample:true,date:d.toISOString().slice(0,10),pool:25,lengths:20,minutes:30,stroke:"freestyle",weight:70}],
+    skills:{0:true,1:true,2:true},gear:{},breathBest:0};
+}
+var state;
+try{ state=JSON.parse(localStorage.getItem(KEY))||seed(); }catch(e){ state=seed(); }
+if(!state.sessions) state=seed();
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
+save();
+
+function fmtDist(m){ return m>=1000 ? (Math.round(m/10)/100).toLocaleString("en-IN")+" km" : m.toLocaleString("en-IN")+" m"; }
+function paceText(minutes,dist){ if(!dist||!minutes) return "—"; var s=Math.round(minutes*60/(dist/100)); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+function kcal(stroke,kg,minutes){ return Math.round((METS[stroke]||6)*kg*(minutes/60)); }
+function toast(t){ var el=$("toast"); el.textContent=t; el.classList.add("show"); setTimeout(function(){el.classList.remove("show")},2600); }
+
+/* intro */
+(function(){
+  var title="SwimKit",h=$("introTitle");
+  title.split("").forEach(function(c,i){var s=document.createElement("span");s.textContent=c;s.style.animationDelay=(i*0.09)+"s";h.appendChild(s);});
+  var intro=$("intro"),quick=state.seen;
+  if(quick){ intro.querySelector(".introbar i").style.animationDuration="0.8s"; }
+  var done=false;
+  function close(){ if(done)return; done=true; intro.classList.add("done");
+    if(!state.seen){ setTimeout(openCoach,450); } }
+  intro.addEventListener("click",close);
+  intro.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();close();}});
+  setTimeout(close,quick?950:3600);
+})();
+
+/* coach */
+var coachStep=0;
+var COACH=[
+ ["Welcome to the pool deck","SwimKit has six lanes. Lane 1 logs your swims, Lane 2 is a 12-skill ladder from first bubbles to 400 metres, and Lane 4 practises calm breathing."],
+ ["Honest numbers, gentle goals","Distance, pace and calories are worked out from what you type. The calorie figure is a standard estimate — useful for trends, not gospel."],
+ ["Your data stays here","No account and no server. Everything lives in this browser, and Lane 6 can copy it out or erase it completely. Ready when you are."]
+];
+function openCoach(){ coachStep=0; renderCoach(); $("coach").classList.add("show"); }
+function renderCoach(){
+  $("coachStep").textContent="Step "+(coachStep+1)+" of 3";
+  $("coachTitle").textContent=COACH[coachStep][0];
+  $("coachText").textContent=COACH[coachStep][1];
+  $("coachBtn").textContent=coachStep===2?"Start swimming":"Next";
+  var dots=$("coach").querySelectorAll(".dots i");
+  dots.forEach(function(d,i){d.classList.toggle("on",i<=coachStep);});
+}
+$("coachBtn").addEventListener("click",function(){
+  if(coachStep<2){ coachStep++; renderCoach(); }
+  else{ $("coach").classList.remove("show"); state.seen=true; save(); }
+});
+
+/* lane 1 calculator */
+function readInputs(){
+  return {pool:parseFloat($("poolLen").value)||25,
+    lengths:Math.max(0,parseInt($("lengths").value,10)||0),
+    minutes:Math.max(0,parseFloat($("minutes").value)||0),
+    stroke:$("strokeSel").value,
+    weight:Math.max(0,parseFloat($("weight").value)||70)};
+}
+function renderCalc(){
+  var v=readInputs(),dist=v.pool*v.lengths;
+  $("resDistance").textContent=dist.toLocaleString("en-IN");
+  $("resPace").textContent=paceText(v.minutes,dist);
+  $("resSpeed").textContent=v.minutes? (dist/1000/(v.minutes/60)).toFixed(1):"—";
+  $("resKcal").textContent=kcal(v.stroke,v.weight,v.minutes).toLocaleString("en-IN");
+  var pct=Math.min(100,dist/10);
+  $("poolFill").style.width=pct+"%";
+  $("poolLabel").textContent=dist>=1000?fmtDist(dist)+" — a kilometre swimmer!":Math.round(dist/10)+"% of a 1 km swim";
+  var words;
+  if(dist===0) words="Add some lengths and watch the pool fill up.";
+  else if(dist<200) words="A gentle start. Every confident swimmer once counted exactly these lengths.";
+  else if(dist<500) words="Building real water confidence — this is where technique starts to click.";
+  else if(dist<1000) words="A solid training swim. Most beginners start under 200 m, so this is genuine progress.";
+  else words="Four figures. Pace it, breathe easy, and the next kilometre is just more of the same.";
+  $("resWords").textContent=words;
+  return v;
+}
+["poolLen","lengths","minutes","strokeSel","weight"].forEach(function(id){
+  $(id).addEventListener("input",renderCalc); $(id).addEventListener("change",renderCalc);
+});
+$("lenPlus").addEventListener("click",function(){ $("lengths").value=(parseInt($("lengths").value,10)||0)+1; renderCalc(); });
+$("lenMinus").addEventListener("click",function(){ $("lengths").value=Math.max(1,(parseInt($("lengths").value,10)||1)-1); renderCalc(); });
+
+$("saveSession").addEventListener("click",function(){
+  var v=renderCalc(),msg=$("saveMsg");
+  if(v.lengths<1||v.minutes<1){ msg.textContent="Add at least 1 length and 1 minute, then save."; msg.className="msg"; return; }
+  state.sessions.unshift({id:"s"+Date.now(),date:new Date().toISOString().slice(0,10),
+    pool:v.pool,lengths:v.lengths,minutes:v.minutes,stroke:v.stroke,weight:v.weight});
+  save(); renderAll();
+  msg.textContent="Saved: "+fmtDist(v.pool*v.lengths)+" of "+STROKE_NAMES[v.stroke].toLowerCase()+". Nice work.";
+  msg.className="msg ok"; toast("Swim saved — "+fmtDist(v.pool*v.lengths));
+});
+
+function sessionDist(s){return s.pool*s.lengths;}
+function renderSessions(){
+  var box=$("sessionList");
+  if(!state.sessions.length){ box.innerHTML='<p class="empty">No swims logged yet. Your first length counts double — log it above.</p>'; return; }
+  box.innerHTML=state.sessions.map(function(s){
+    return '<div class="session"><div class="d">'+fmtDist(sessionDist(s))+'</div>'+
+      '<div class="meta"><b>'+STROKE_NAMES[s.stroke]+'</b> · '+s.lengths+' × '+s.pool+' m · '+s.minutes+' min · pace '+paceText(s.minutes,sessionDist(s))+'/100 m<br>'+s.date+(s.sample?' · sample':'')+'</div>'+
+      '<button class="iconbtn" data-del="'+s.id+'" aria-label="Delete this swim">Delete</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-del]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.sessions=state.sessions.filter(function(s){return s.id!==b.getAttribute("data-del");});
+      save(); renderAll(); toast("Swim removed from your log.");
+    });
+  });
+}
+$("goalInput").addEventListener("input",function(){
+  var g=parseInt($("goalInput").value,10);
+  if(g>=100){ state.goal=g; save(); renderStats(); }
+});
+
+/* lane 2 ladder */
+function renderLadder(){
+  var idx=0,html="";
+  LADDER.forEach(function(group){
+    html+='<div class="level"><h3>'+group.level+'</h3>';
+    group.skills.forEach(function(sk){
+      var i=idx++,done=!!state.skills[i];
+      html+='<label class="skill'+(done?" done":"")+'"><input type="checkbox" data-skill="'+i+'"'+(done?" checked":"")+'>'+
+        '<span><b>'+(i+1)+'. '+sk[0]+'</b><span>'+sk[1]+'</span></span></label>';
+    });
+    html+='</div>';
+  });
+  $("ladder").innerHTML=html;
+  $("ladder").querySelectorAll("[data-skill]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      var i=cb.getAttribute("data-skill");
+      if(cb.checked) state.skills[i]=true; else delete state.skills[i];
+      save(); renderLadder(); renderStats();
+      if(cb.checked) toast("Skill ticked. Calm twice in a row — that is the standard.");
+    });
+  });
+  var doneCount=Object.keys(state.skills).length;
+  $("ladderBar").style.width=(doneCount/12*100)+"%";
+  $("ladderPct").textContent=Math.round(doneCount/12*100)+"% of the ladder";
+  $("ladderWords").textContent=doneCount===0?"Getting started":doneCount<4?"Water confidence growing":doneCount<8?"Moving through water":doneCount<12?"Nearly a real swimmer":"Ladder complete — 400 m swimmer";
+}
+
+/* lane 3 strokes */
+function renderStrokes(){
+  $("strokes").innerHTML=STROKES.map(function(s,i){
+    return '<div class="stroke'+(i===0?" open":"")+'"><button type="button" data-stroke="'+i+'" aria-expanded="'+(i===0)+'">'+
+      '<h3>'+s[0]+'</h3><span class="tag">'+s[1]+'</span><span class="chev">▾</span></button>'+
+      '<div class="body"><p><b>Arms &amp; legs:</b> '+s[2]+'</p><p><b>Breathing:</b> '+s[3]+'</p>'+
+      '<p><b>Common mistake:</b> '+s[4]+'</p><div class="drill"><b>Drill that fixes it:</b> '+s[5]+'</div></div></div>';
+  }).join("");
+  $("strokes").querySelectorAll("[data-stroke]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var card=b.parentElement,open=card.classList.toggle("open");
+      b.setAttribute("aria-expanded",open);
+    });
+  });
+}
+
+/* lane 4 breathing */
+var breath={timer:null,cycle:0,phase:"idle",count:0};
+function breathUI(){
+  $("breathCount").textContent="Cycles done: "+breath.cycle+" of 10"+(state.breathBest?" · best session "+state.breathBest+" cycles":"");
+}
+function stopBreath(label){
+  if(breath.timer) clearInterval(breath.timer);
+  breath.timer=null; breath.phase="idle";
+  $("breathStart").textContent=label||"Start breathing";
+  $("bubble").className="bubble";
+}
+$("breathStart").addEventListener("click",function(){
+  if(breath.timer){ stopBreath("Resume breathing"); $("breathPhase").textContent="Paused. Pick it up when ready — no rushing breath."; return; }
+  if(breath.cycle>=10){ breath.cycle=0; }
+  breath.phase="inhale"; breath.count=2;
+  $("breathStart").textContent="Pause";
+  function tick(){
+    var b=$("bubble");
+    if(breath.phase==="inhale"){
+      b.className="bubble inhale"; b.textContent="In… "+breath.count;
+      $("breathPhase").textContent="Breathe in slowly through your mouth.";
+      breath.count--;
+      if(breath.count<0){ breath.phase="exhale"; breath.count=4; }
+    }else{
+      b.className="bubble exhale"; b.textContent="Bubbles… "+breath.count;
+      $("breathPhase").textContent="Face in (in your mind): blow a slow, steady stream of bubbles.";
+      breath.count--;
+      if(breath.count<0){
+        breath.cycle++; breathUI();
+        if(breath.cycle>=10){
+          stopBreath("Start again"); b.textContent="Done";
+          $("breathPhase").textContent="Ten calm cycles. That rhythm is the whole secret — take it to the pool wall.";
+          if(state.breathBest<10){ state.breathBest=10; save(); breathUI(); }
+          toast("Breathing practice complete.");
+          return;
+        }
+        breath.phase="inhale"; breath.count=2;
+      }
+    }
+  }
+  tick(); breath.timer=setInterval(tick,1000);
+});
+$("breathReset").addEventListener("click",function(){
+  stopBreath(); breath.cycle=0; breathUI();
+  $("bubble").textContent="Ready?";
+  $("breathPhase").textContent="10 slow cycles: breathe in for 2 counts, bubble out for 4.";
+});
+
+/* lane 5 gear */
+function renderGear(){
+  $("gear").innerHTML=GEAR.map(function(g,i){
+    var done=!!state.gear[i];
+    return '<label class="'+(done?"done":"")+'"><input type="checkbox" data-gear="'+i+'"'+(done?" checked":"")+'>'+g+'</label>';
+  }).join("");
+  $("gear").querySelectorAll("[data-gear]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      var i=cb.getAttribute("data-gear");
+      if(cb.checked) state.gear[i]=true; else delete state.gear[i];
+      save(); renderGear();
+    });
+  });
+  var n=Object.keys(state.gear).length;
+  $("gearWords").textContent=n===GEAR.length?"Bag packed — nothing forgotten. See you at the pool.":
+    n===0?"Nothing ticked yet. Start with the swimsuit.":n+" of "+GEAR.length+" packed.";
+}
+
+/* lane 6 */
+function renderGuides(){
+  $("guides").innerHTML=GUIDES.map(function(g){
+    return '<article class="guide"><h3>'+g[0]+'</h3><p>'+g[1]+'</p></article>';
+  }).join("");
+}
+$("copyBtn").addEventListener("click",function(){
+  var total=state.sessions.reduce(function(a,s){return a+sessionDist(s)},0);
+  var text="SwimKit summary\nTotal distance: "+fmtDist(total)+" across "+state.sessions.length+" session(s)\n"+
+    "Skills ticked: "+Object.keys(state.skills).length+" of 12\n"+
+    "Weekly goal: "+fmtDist(state.goal)+" per 7 days\n"+
+    state.sessions.slice(0,5).map(function(s){return "- "+s.date+": "+fmtDist(sessionDist(s))+" "+STROKE_NAMES[s.stroke]+", "+s.minutes+" min";}).join("\n");
+  function done(){ $("dataMsg").textContent="Summary copied — paste it anywhere."; $("dataMsg").className="msg ok"; }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){fallback();}); }
+  else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove(); done();
+  }
+});
+$("removeSamples").addEventListener("click",function(){
+  if(!state.samples){ $("dataMsg").textContent="Samples are already removed — everything here is yours."; $("dataMsg").className="msg"; return; }
+  state.sessions=state.sessions.filter(function(s){return !s.sample;});
+  state.skills={}; state.samples=false; save(); renderAll();
+  $("dataMsg").textContent="Samples removed. Your ladder starts at zero — honest and yours.";
+  $("dataMsg").className="msg ok";
+});
+var eraseArmed=false;
+$("eraseBtn").addEventListener("click",function(){
+  if(!eraseArmed){ eraseArmed=true; this.textContent="Tap again to erase everything";
+    setTimeout(function(){eraseArmed=false;$("eraseBtn").textContent="Erase everything";},3500); return; }
+  var seen=state.seen;
+  state={seen:seen,samples:false,goal:2000,sessions:[],skills:{},gear:{},breathBest:0};
+  save(); $("goalInput").value=2000; renderAll();
+  this.textContent="Erase everything"; eraseArmed=false;
+  $("dataMsg").textContent="Everything erased. A clean pool, a fresh start.";
+  $("dataMsg").className="msg ok";
+});
+
+/* stats */
+function renderStats(){
+  var total=state.sessions.reduce(function(a,s){return a+sessionDist(s)},0);
+  var cutoff=Date.now()-7*24*3600*1000;
+  var week=state.sessions.filter(function(s){return new Date(s.date+"T12:00:00").getTime()>=cutoff;})
+    .reduce(function(a,s){return a+sessionDist(s)},0);
+  $("statDistance").textContent=fmtDist(total);
+  $("statSessions").textContent=state.sessions.length;
+  $("statSkills").textContent=Object.keys(state.skills).length+" / 12";
+  $("statWeek").textContent=fmtDist(week);
+  var pct=state.goal?Math.min(100,week/state.goal*100):0;
+  $("goalBar").style.width=pct+"%";
+  $("goalWords").textContent=week>=state.goal?
+    "Goal reached: "+fmtDist(week)+" in the last 7 days. Consider nudging it up 500 m.":
+    fmtDist(week)+" of "+fmtDist(state.goal)+" in the last 7 days — "+fmtDist(state.goal-week)+" to go.";
+}
+function renderAll(){ renderCalc(); renderSessions(); renderLadder(); renderGear(); renderStats(); breathUI(); }
+
+$("goalInput").value=state.goal||2000;
+renderStrokes(); renderGuides(); renderAll();
+
+/* reveal on scroll */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+  },{threshold:0.08});
+  document.querySelectorAll(".lane").forEach(function(l){io.observe(l);});
+}else{
+  document.querySelectorAll(".lane").forEach(function(l){l.classList.add("in");});
+}
+</script>
+</body>
+</html>
